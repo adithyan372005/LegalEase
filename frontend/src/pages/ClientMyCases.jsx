@@ -1,0 +1,404 @@
+import React, { useState, useEffect } from 'react';
+import axiosClient from '../api/axiosClient';
+import Card from '../components/ui/Card';
+import Badge from '../components/ui/Badge';
+import Button from '../components/ui/Button';
+
+const ClientMyCases = () => {
+  const [cases, setCases] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [deleteLoading, setDeleteLoading] = useState(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(null);
+  const [requests, setRequests] = useState([]);
+
+  useEffect(() => {
+    fetchMyCases();
+    fetchRequests();
+  }, []);
+
+  const fetchMyCases = async () => {
+    try {
+      setLoading(true);
+      setError('');
+      console.log('[DEBUG] Fetching user cases...');
+      
+      const response = await axiosClient.get('/clients/my-cases');
+      
+      console.log('[DEBUG] Cases response:', response.data);
+      console.log('[DEBUG] Number of cases found:', response.data.length);
+      
+      setCases(response.data);
+    } catch (err) {
+      console.error('[ERROR] Failed to fetch cases:', err);
+      console.error('[ERROR] Error details:', err.response?.data);
+      setError('Failed to load your cases. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatDate = (dateString) => {
+    if (!dateString) return 'Unknown date';
+    try {
+      return new Date(dateString).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    } catch {
+      return 'Invalid date';
+    }
+  };
+
+  const fetchRequests = async () => {
+    try {
+      const response = await axiosClient.get('/clients/requests');
+      setRequests(response.data);
+    } catch (err) {
+      console.error('[ERROR] Failed to fetch requests:', err);
+    }
+  };
+
+  const handleDeleteCase = async (caseId) => {
+    try {
+      setDeleteLoading(caseId);
+      await axiosClient.delete(`/clients/cases/${caseId}`);
+      
+      // Remove case from UI
+      setCases(cases.filter(c => c.id !== caseId));
+      setShowDeleteModal(null);
+    } catch (err) {
+      console.error('[ERROR] Failed to delete case:', err);
+      setError('Failed to delete case. Please try again.');
+    } finally {
+      setDeleteLoading(null);
+    }
+  };
+
+  const getStatusColor = (status) => {
+    switch (status?.toLowerCase()) {
+      case 'submitted': return 'primary';
+      case 'pending': return 'warning';
+      case 'accepted': return 'success';
+      case 'declined': return 'danger';
+      case 'completed': return 'info';
+      default: return 'gray';
+    }
+  };
+
+  const getStatusIcon = (status) => {
+    switch (status?.toLowerCase()) {
+      case 'submitted': return '📝';
+      case 'pending': return '⏳';
+      case 'accepted': return '✅';
+      case 'declined': return '❌';
+      case 'completed': return '🎉';
+      default: return '❓';
+    }
+  };
+
+  const getAssignedLawyer = (caseId) => {
+    const request = requests.find(r => r.client_case_id === caseId && r.status === 'accepted');
+    return request ? request.lawyer_name : null;
+  };
+
+  const getCaseTypeColor = (caseType) => {
+    switch (caseType?.toLowerCase()) {
+      case 'civil': return 'info';
+      case 'criminal': return 'danger';
+      case 'family': return 'warning';
+      case 'corporate': return 'success';
+      case 'unknown': return 'gray';
+      default: return 'primary';
+    }
+  };
+
+  const getCaseTypeIcon = (caseType) => {
+    switch (caseType?.toLowerCase()) {
+      case 'civil': return '🏛️';
+      case 'criminal': return '🚔';
+      case 'family': return '👨‍👩‍👧‍👦';
+      case 'corporate': return '🏢';
+      case 'unknown': return '❓';
+      default: return '⚖️';
+    }
+  };
+
+  const getWinProbabilityColor = (probability) => {
+    if (probability >= 0.7) return 'text-green-600';
+    if (probability >= 0.5) return 'text-yellow-600';
+    if (probability > 0) return 'text-red-600';
+    return 'text-gray-400';
+  };
+
+  if (loading) {
+    return (
+      <div className="max-w-7xl mx-auto py-8 px-4">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary-200 border-t-primary-500 mx-auto mb-4"></div>
+          <p className="text-gray-600 font-medium">Loading your cases...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page-wrapper">
+      {/* Dashboard Header */}
+      <div className="page-header section-spacing">
+        <div 
+          className="relative"
+          style={{
+            backgroundImage: 'url(/assets/bg-dashboard.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          <div className="bg-overlay-light"></div>
+          
+          <div className="content-container relative z-10">
+            <div className="animate-fade-in">
+              <h1 className="heading-page mb-4">My Cases</h1>
+              <p className="text-xl text-subtle max-w-3xl">
+                Track your submitted cases, view AI predictions, and manage your legal journey
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Dashboard Content */}
+      <div className="flex-1 page-background">
+        <div className="content-container py-8 animate-slide-up">
+      {/* Quick Actions */}
+      <div className="text-center mb-8">
+        <Button 
+          variant="primary"
+          onClick={() => window.location.href = '/client/submit-case'}
+          className="inline-flex items-center text-lg px-8 py-4 hover-lift group"
+        >
+          <span className="text-xl mr-3">📝</span>
+          Submit New Case
+          <span className="ml-2 group-hover:translate-x-1 transition-transform duration-200">→</span>
+        </Button>
+      </div>
+
+      {/* Error Message */}
+      {error && (
+        <Card className="p-6 mb-8 border-red-200 bg-red-50">
+          <div className="flex items-center">
+            <span className="text-red-500 mr-3 text-xl">⚠️</span>
+            <div>
+              <h4 className="font-medium text-red-800">Error Loading Cases</h4>
+              <p className="text-sm text-red-600">{error}</p>
+            </div>
+          </div>
+          <div className="mt-4">
+            <Button 
+              variant="secondary" 
+              onClick={fetchMyCases}
+              size="sm"
+            >
+              Try Again
+            </Button>
+          </div>
+        </Card>
+      )}
+
+      {/* Cases List */}
+      {!error && (
+        <div className="card-modern p-8">
+          {cases.length > 0 ? (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-bold text-gray-900">
+                  Your Submitted Cases ({cases.length})
+                </h2>
+                <Button 
+                  variant="ghost" 
+                  onClick={fetchMyCases}
+                  size="sm"
+                >
+                  <span className="mr-2">🔄</span>
+                  Refresh
+                </Button>
+              </div>
+
+              <div className="space-y-6">
+                {cases.map((caseItem, index) => (
+                  <div key={caseItem.id || index} className="card-modern p-6 hover-lift">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        {/* Case Header */}
+                        <div className="flex items-center space-x-3 mb-3 flex-wrap">
+                          <Badge variant="info" size="sm">
+                            Case #{caseItem.id || index + 1}
+                          </Badge>
+                          <Badge 
+                            variant={getCaseTypeColor(caseItem.predicted_case_type)} 
+                            size="sm"
+                            className="flex items-center"
+                          >
+                            <span className="mr-1">
+                              {getCaseTypeIcon(caseItem.predicted_case_type)}
+                            </span>
+                            {caseItem.predicted_case_type || 'Unknown'}
+                          </Badge>
+                          <Badge 
+                            variant={getStatusColor(caseItem.status)} 
+                            size="sm"
+                            className="flex items-center"
+                          >
+                            <span className="mr-1">
+                              {getStatusIcon(caseItem.status)}
+                            </span>
+                            {caseItem.status || 'submitted'}
+                          </Badge>
+                          <span className="text-sm text-gray-500">
+                            📅 {formatDate(caseItem.created_at)}
+                          </span>
+                        </div>
+
+                        {/* Assigned Lawyer (if any) */}
+                        {getAssignedLawyer(caseItem.id) && (
+                          <div className="mb-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                            <div className="flex items-center">
+                              <span className="text-green-600 mr-2">👨‍⚖️</span>
+                              <span className="text-sm font-medium text-green-800">
+                                Assigned to: {getAssignedLawyer(caseItem.id)}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Case Description */}
+                        <div className="mb-4">
+                          <h3 className="font-medium text-gray-900 mb-2">Case Description</h3>
+                          <p className="text-gray-700 text-sm leading-relaxed">
+                            {caseItem.description || 'No description available'}
+                          </p>
+                        </div>
+
+                        {/* Case Metrics */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="text-center p-3 bg-gray-50 rounded-lg">
+                            <div className="text-lg font-semibold text-gray-900">
+                              {caseItem.predicted_case_type || 'Unknown'}
+                            </div>
+                            <div className="text-xs text-gray-500">Predicted Type</div>
+                          </div>
+
+                          <div className="text-center p-3 bg-gray-50 rounded-lg">
+                            <div className={`text-lg font-semibold ${getWinProbabilityColor(caseItem.predicted_win_probability)}`}>
+                              {caseItem.predicted_win_probability !== null && caseItem.predicted_win_probability !== undefined
+                                ? `${(caseItem.predicted_win_probability * 100).toFixed(1)}%`
+                                : 'N/A'}
+                            </div>
+                            <div className="text-xs text-gray-500">Win Probability</div>
+                          </div>
+
+                          <div className="text-center p-3 bg-gray-50 rounded-lg">
+                            <div className="text-lg font-semibold text-purple-600">
+                              {caseItem.predicted_duration_months || 0}
+                              <span className="text-sm text-gray-500 ml-1">months</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Est. Duration</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="flex flex-col space-y-2">
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={() => setShowDeleteModal(caseItem.id)}
+                          disabled={deleteLoading === caseItem.id}
+                          className="flex items-center"
+                        >
+                          {deleteLoading === caseItem.id ? (
+                            <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
+                          ) : (
+                            <span className="mr-1">🗑️</span>
+                          )}
+                          Delete
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Delete Confirmation Modal */}
+              {showDeleteModal && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                  <div className="bg-white rounded-lg p-6 max-w-md w-mx-4">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                      Confirm Delete
+                    </h3>
+                    <p className="text-gray-600 mb-6">
+                      Are you sure you want to delete this case? This action cannot be undone.
+                    </p>
+                    <div className="flex space-x-3 justify-end">
+                      <Button
+                        variant="secondary"
+                        onClick={() => setShowDeleteModal(null)}
+                        disabled={deleteLoading === showDeleteModal}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        variant="danger"
+                        onClick={() => handleDeleteCase(showDeleteModal)}
+                        disabled={deleteLoading === showDeleteModal}
+                      >
+                        {deleteLoading === showDeleteModal ? 'Deleting...' : 'Delete'}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Pagination placeholder for future enhancement */}
+              {cases.length > 10 && (
+                <div className="text-center mt-8">
+                  <p className="text-sm text-gray-500">
+                    Showing {cases.length} cases
+                  </p>
+                </div>
+              )}
+            </div>
+          ) : (
+            /* No Cases Found */
+            <div className="text-center py-12">
+              <div className="w-32 h-32 mx-auto mb-6 flex items-center justify-center">
+                <img 
+                  src="/assets/empty-state.png" 
+                  alt="No cases found" 
+                  className="w-full h-full object-contain opacity-80"
+                />
+              </div>
+              <h3 className="text-xl font-medium text-gray-900 mb-4">No Cases Found</h3>
+              <p className="text-gray-500 mb-6 max-w-md mx-auto">
+                No data available yet. Submit a case to get started.
+              </p>
+              <Button 
+                variant="primary"
+                onClick={() => window.location.href = '/client/submit-case'}
+              >
+                <span className="mr-2">📝</span>
+                Submit Your First Case
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ClientMyCases;
