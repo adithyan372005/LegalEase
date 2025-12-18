@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axiosClient from '../api/axiosClient';
 import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
 
 const ClientMyCases = () => {
+  const navigate = useNavigate();
   const [cases, setCases] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -144,46 +146,68 @@ const ClientMyCases = () => {
   }
 
   return (
-    <div className="page-wrapper">
-      {/* Dashboard Header */}
-      <div className="page-header section-spacing">
-        <div 
-          className="relative"
-          style={{
-            backgroundImage: 'url(/assets/bg-dashboard.png)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
-        >
-          <div className="bg-overlay-light"></div>
-          
-          <div className="content-container relative z-10">
-            <div className="animate-fade-in">
-              <h1 className="heading-page mb-4">My Cases</h1>
-              <p className="text-xl text-subtle max-w-3xl">
-                Track your submitted cases, view AI predictions, and manage your legal journey
-              </p>
+    <div className="min-h-screen legal-ai-background">
+      {/* Simple Dashboard Header */}
+      <div className="relative z-10 border-b border-gray-200/50 bg-white/95 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">My Legal Cases</h1>
+              <p className="text-lg text-gray-600">Track your cases, review AI insights, and manage your legal matters</p>
+            </div>
+            <div className="flex items-center gap-4">
+              <Button 
+                onClick={() => navigate('/client/submit-case')}
+                variant="primary"
+                className="px-6 py-3"
+              >
+                <span className="mr-2">+</span>
+                New Case
+              </Button>
             </div>
           </div>
         </div>
       </div>
 
       {/* Dashboard Content */}
-      <div className="flex-1 page-background">
-        <div className="content-container py-8 animate-slide-up">
-      {/* Quick Actions */}
-      <div className="text-center mb-8">
-        <Button 
-          variant="primary"
-          onClick={() => window.location.href = '/client/submit-case'}
-          className="inline-flex items-center text-lg px-8 py-4 hover-lift group"
-        >
-          <span className="text-xl mr-3">📝</span>
-          Submit New Case
-          <span className="ml-2 group-hover:translate-x-1 transition-transform duration-200">→</span>
-        </Button>
-      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 py-8">
+        
+        {/* Dashboard Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Card className="p-6 bg-white border border-gray-200">
+            <div className="flex items-center">
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                <span className="text-2xl">📊</span>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-gray-900">{cases.length}</p>
+                <p className="text-sm text-gray-600">Total Cases</p>
+              </div>
+            </div>
+          </Card>
+          <Card className="p-6 bg-white border border-gray-200">
+            <div className="flex items-center">
+              <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                <span className="text-2xl">⏳</span>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-gray-900">{cases.filter(c => ['submitted', 'pending', 'accepted'].includes(c.status?.toLowerCase())).length}</p>
+                <p className="text-sm text-gray-600">Ongoing Cases</p>
+              </div>
+            </div>
+          </Card>
+          <Card className="p-6 bg-white border border-gray-200">
+            <div className="flex items-center">
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                <span className="text-2xl">✅</span>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-gray-900">{cases.filter(c => ['completed'].includes(c.status?.toLowerCase())).length}</p>
+                <p className="text-sm text-gray-600">Completed Cases</p>
+              </div>
+            </div>
+          </Card>
+        </div>
 
       {/* Error Message */}
       {error && (
@@ -207,28 +231,27 @@ const ClientMyCases = () => {
         </Card>
       )}
 
-      {/* Cases List */}
-      {!error && (
-        <div className="card-modern p-8">
-          {cases.length > 0 ? (
-            <div className="space-y-6">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-gray-900">
-                  Your Submitted Cases ({cases.length})
-                </h2>
-                <Button 
-                  variant="ghost" 
-                  onClick={fetchMyCases}
-                  size="sm"
-                >
-                  <span className="mr-2">🔄</span>
-                  Refresh
-                </Button>
-              </div>
-
-              <div className="space-y-6">
-                {cases.map((caseItem, index) => (
-                  <div key={caseItem.id || index} className="card-modern p-6 hover-lift">
+        {/* Cases List */}
+        {!error && cases.length > 0 && (
+          <>
+            {/* Ongoing Cases Section */}
+            {cases.filter(c => ['submitted', 'pending', 'accepted'].includes(c.status?.toLowerCase())).length > 0 && (
+              <div className="mb-12">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center">
+                    <h2 className="text-2xl font-bold text-gray-900">Ongoing Cases</h2>
+                    <div className="ml-3 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                      {cases.filter(c => ['submitted', 'pending', 'accepted'].includes(c.status?.toLowerCase())).length}
+                    </div>
+                  </div>
+                  <Button variant="ghost" onClick={fetchMyCases} size="sm">
+                    <span className="mr-2">🔄</span>
+                    Refresh
+                  </Button>
+                </div>
+                <div className="grid gap-4">
+                  {cases.filter(c => ['submitted', 'pending', 'accepted'].includes(c.status?.toLowerCase())).map((caseItem, index) => (
+                    <Card key={caseItem.id || index} className="p-6 bg-white border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         {/* Case Header */}
@@ -327,12 +350,14 @@ const ClientMyCases = () => {
                         </Button>
                       </div>
                     </div>
-                  </div>
-                ))}
+                    </Card>
+                  ))}
+                </div>
               </div>
+            )}
 
-              {/* Delete Confirmation Modal */}
-              {showDeleteModal && (
+            {/* Delete Confirmation Modal */}
+            {showDeleteModal && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                   <div className="bg-white rounded-lg p-6 max-w-md w-mx-4">
                     <h3 className="text-lg font-semibold text-gray-900 mb-4">
@@ -360,42 +385,28 @@ const ClientMyCases = () => {
                   </div>
                 </div>
               )}
-
-              {/* Pagination placeholder for future enhancement */}
-              {cases.length > 10 && (
-                <div className="text-center mt-8">
-                  <p className="text-sm text-gray-500">
-                    Showing {cases.length} cases
-                  </p>
-                </div>
-              )}
+          </>
+        )}
+        
+        {/* No Cases State */}
+        {!error && cases.length === 0 && (
+          <div className="text-center py-12">
+            <div className="w-24 h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+              <span className="text-3xl">📁</span>
             </div>
-          ) : (
-            /* No Cases Found */
-            <div className="text-center py-12">
-              <div className="w-32 h-32 mx-auto mb-6 flex items-center justify-center">
-                <img 
-                  src="/assets/empty-state.png" 
-                  alt="No cases found" 
-                  className="w-full h-full object-contain opacity-80"
-                />
-              </div>
-              <h3 className="text-xl font-medium text-gray-900 mb-4">No Cases Found</h3>
-              <p className="text-gray-500 mb-6 max-w-md mx-auto">
-                No data available yet. Submit a case to get started.
-              </p>
-              <Button 
-                variant="primary"
-                onClick={() => window.location.href = '/client/submit-case'}
-              >
-                <span className="mr-2">📝</span>
-                Submit Your First Case
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
-        </div>
+            <h3 className="text-xl font-medium text-gray-900 mb-4">No Cases Found</h3>
+            <p className="text-gray-500 mb-6 max-w-md mx-auto">
+              You haven't submitted any cases yet. Get started by submitting your first case.
+            </p>
+            <Button 
+              variant="primary"
+              onClick={() => navigate('/client/submit-case')}
+            >
+              <span className="mr-2">📝</span>
+              Submit Your First Case
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

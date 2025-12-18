@@ -192,41 +192,35 @@ const ClientAllLawyers = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Lawyer Header Banner */}
-      <div 
-        className="relative py-12 px-4 mb-8"
-        style={{
-          backgroundImage: 'url(/assets/bg-lawyer.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        {/* Overlay for readability */}
-        <div className="absolute inset-0 bg-black bg-opacity-50"></div>
-        
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-4xl font-bold text-white mb-2">All Lawyers Directory</h1>
-              <p className="text-xl text-white/90">
-                Browse all available lawyers
-                {caseType && (
-                  <span className="ml-1">
-                    with <Badge variant="primary" size="sm">{caseType}</Badge> case win rates
-                  </span>
-                )}
-              </p>
+    <div className="min-h-screen legal-ai-background">
+      {/* Main Content */}
+      <div className="relative z-10 content-container py-16">
+        <div className="max-w-7xl mx-auto">
+          {/* Header Card */}
+          <div className="card-luxury p-10 mb-12 text-center animate-fade-in">
+            <div className="mb-6">
+              <Button
+                variant="secondary"
+                onClick={() => navigate('/client/my-cases')}
+                className="px-6 py-3 text-base"
+              >
+                <span className="mr-2">←</span>
+                Back to My Cases
+              </Button>
             </div>
-            <Button
-              variant="ghost"
-              onClick={() => navigate('/client/my-cases')}
-              className="text-white hover:text-gray-200 bg-white/10 backdrop-blur-sm border border-white/20"
-            >
-              <span className="mr-2">←</span>
-              Back to My Cases
-            </Button>
+            
+            <div className="w-24 h-24 mx-auto mb-6 luxury-gradient rounded-3xl flex items-center justify-center shadow-2xl">
+              <span className="text-white font-bold text-4xl">👥</span>
+            </div>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">
+              {caseType ? `Expert ${caseType} Lawyers` : 'Legal Experts Network'}
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              {caseType 
+                ? `Connect with top-tier ${caseType.toLowerCase()} specialists who understand your unique legal challenges`
+                : 'Discover our exclusive network of elite legal professionals ready to champion your case'
+              }
+            </p>
           </div>
           
           <div className="text-white/80">

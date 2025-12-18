@@ -30,13 +30,27 @@ module.exports = {
           800: '#155e75',
           900: '#164e63',
         },
-        background: '#F8FAFC',
+        accent: {
+          50: '#fdf4ff',
+          100: '#fae8ff',
+          200: '#f5d0fe',
+          300: '#f0abfc',
+          400: '#e879f9',
+          500: '#d946ef',
+          600: '#c026d3',
+          700: '#a21caf',
+          800: '#86198f',
+          900: '#701a75',
+        },
+        background: '#0f172a',
         text: '#1E293B',
       },
       animation: {
-        'fade-in': 'fadeIn 0.5s ease-in-out',
-        'slide-up': 'slideUp 0.3s ease-out',
+        'fade-in': 'fadeIn 0.6s ease-out',
+        'slide-up': 'slideUp 0.5s ease-out',
         'bounce-subtle': 'bounceSubtle 2s infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate',
       },
       keyframes: {
         fadeIn: {
@@ -50,8 +64,32 @@ module.exports = {
         bounceSubtle: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-5px)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        glow: {
+          '0%': { boxShadow: '0 0 20px rgba(79, 70, 229, 0.3), 0 0 40px rgba(139, 92, 246, 0.2)' },
+          '100%': { boxShadow: '0 0 40px rgba(79, 70, 229, 0.6), 0 0 80px rgba(139, 92, 246, 0.4)' },
+        },
+        'neural-flow': {
+          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+          '33%': { transform: 'translate(10px, -5px) scale(1.02)' },
+          '66%': { transform: 'translate(-5px, 10px) scale(0.98)' },
+        },
+        'decision-flow': {
+          '0%, 100%': { opacity: '0.5', transform: 'rotate(0deg)' },
+          '50%': { opacity: '0.8', transform: 'rotate(0.5deg)' },
         }
-      }
+      },
+      boxShadow: {
+        '3xl': '0 35px 60px -12px rgba(0, 0, 0, 0.25)',
+        '4xl': '0 45px 100px -12px rgba(0, 0, 0, 0.25)',
+        'glow': '0 0 20px rgba(79, 70, 229, 0.3)',
+        'glow-lg': '0 0 40px rgba(79, 70, 229, 0.4)',
+        'luxury': '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1)',
+      },
     },
   },
   plugins: [],

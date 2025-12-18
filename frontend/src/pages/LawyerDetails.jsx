@@ -160,13 +160,7 @@ const LawyerDetails = () => {
     <div className="min-h-screen bg-background">
       {/* Lawyer Header Banner */}
       <div 
-        className="relative py-12 px-4 mb-8"
-        style={{
-          backgroundImage: 'url(/assets/bg-lawyer.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
+        className="relative py-12 px-4 mb-8 bg-gradient-to-br from-violet-900 via-indigo-900 to-purple-900"
       >
         {/* Overlay for readability */}
         <div className="absolute inset-0 bg-black bg-opacity-50"></div>

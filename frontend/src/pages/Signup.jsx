@@ -53,13 +53,7 @@ const Signup = () => {
     <div className="page-wrapper">
       {/* Hero Section */}
       <div 
-        className="section-spacing hero-gradient relative"
-        style={{
-          backgroundImage: 'url(/assets/bg-main.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
+        className="section-spacing relative bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900"
       >
         {/* Dark overlay */}
         <div className="bg-overlay-dark"></div>

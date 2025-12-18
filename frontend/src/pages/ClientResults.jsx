@@ -89,53 +89,60 @@ const ClientResults = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* AI Hero Section */}
-      <div 
-        className="relative py-16 px-4 mb-8"
-        style={{
-          backgroundImage: 'url(/assets/bg-ai.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        {/* Overlay for readability */}
-        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+    <div className="min-h-screen page-background">
+      {/* Spectacular AI Hero Section */}
+      <div className="premium-gradient relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-blue-900/20 to-purple-900/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-bl from-cyan-500/8 via-emerald-500/12 to-blue-500/8"></div>
         
-        <div className="max-w-7xl mx-auto text-center relative z-10">
-          <div className="mb-8">
-            <Button
-              variant="ghost"
-              onClick={() => navigate('/client/submit-case')}
-              className="text-white hover:text-gray-200 bg-white/10 backdrop-blur-sm border border-white/20"
-            >
-              <span className="mr-2">←</span>
-              Submit Another Case
-            </Button>
-          </div>
+        {/* Dynamic floating elements */}
+        <div className="absolute top-16 right-16 w-48 h-48 bg-gradient-to-r from-emerald-400/20 to-blue-400/20 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-16 left-16 w-36 h-36 bg-gradient-to-r from-purple-400/15 to-pink-400/15 rounded-full blur-2xl animate-bounce-subtle"></div>
+        <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-gradient-to-r from-cyan-400/10 to-teal-400/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/3 right-1/4 w-72 h-72 bg-gradient-to-r from-indigo-400/8 to-purple-400/8 rounded-full blur-3xl"></div>
+        
+        <div className="relative z-10 content-container section-spacing text-center">
+          <div className="animate-fade-in max-w-6xl mx-auto">
+            <div className="mb-10">
+              <Button
+                variant="secondary"
+                onClick={() => navigate('/client/submit-case')}
+                className="text-white bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 px-8 py-4 text-lg"
+              >
+                <span className="mr-3">←</span>
+                Submit Another Case
+              </Button>
+            </div>
 
-          <div className="w-20 h-20 mx-auto mb-6 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center">
-            <span className="text-white font-bold text-2xl">🤖</span>
+            <div className="w-32 h-32 mx-auto mb-10 luxury-gradient rounded-3xl flex items-center justify-center shadow-2xl animate-glow">
+              <span className="text-white font-bold text-6xl">🤖</span>
+            </div>
+            
+            <h1 className="text-6xl md:text-8xl font-bold text-white mb-8 leading-tight">
+              AI-Powered <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">Legal Insight</span>
+            </h1>
+            <p className="text-2xl text-white/90 max-w-4xl mx-auto leading-relaxed mb-10">
+              Your case has been analyzed by our advanced AI engine. Discover predictions, insights, and expert lawyer recommendations.
+            </p>
+            <div className="flex flex-wrap justify-center gap-6 text-white/80 text-xl">
+              <span className="bg-white/10 backdrop-blur-sm px-8 py-4 rounded-full border border-white/20">🎯 Predictions</span>
+              <span className="bg-white/10 backdrop-blur-sm px-8 py-4 rounded-full border border-white/20">📊 Analytics</span>
+              <span className="bg-white/10 backdrop-blur-sm px-8 py-4 rounded-full border border-white/20">👥 Expert Lawyers</span>
+            </div>
           </div>
-          
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            AI-Powered Legal Insight
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl mx-auto">
-            Your case has been analyzed by our advanced AI. Here are the predictions and recommendations.
-          </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 animate-fade-in">
+      {/* Main Content */}
+      <div className="content-container py-20">
+        <div className="max-w-7xl mx-auto animate-slide-up">
 
-      {/* ML Predictions */}
-      <Card className="p-8 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-          <span className="mr-3">🤖</span>
-          AI Predictions
-        </h2>
+          {/* ML Predictions */}
+          <Card variant="luxury" className="p-12 mb-16 bg-gradient-to-br from-emerald-50 via-blue-50 to-purple-50 border-2 border-emerald-100">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
+              <span className="mr-3">🤖</span>
+              AI Predictions
+            </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="text-center">
@@ -294,17 +301,18 @@ const ClientResults = () => {
               </div>
             )}
           </div>
-        </Card>
-      )}
+          </Card>
+        )}
 
-      {/* Recommended Lawyers */}
-      <Card className="p-8 mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-          <span className="mr-3">👥</span>
-          Recommended Lawyers
-        </h2>
-        
-        {results.recommended_lawyers && results.recommended_lawyers.length > 0 ? (
+        {/* Recommended Lawyers */}
+        {results.recommended_lawyers && results.recommended_lawyers.length > 0 && (
+          <Card variant="luxury" className="p-12 mb-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
+              <span className="mr-3">👥</span>
+              Recommended Lawyers
+            </h2>
+            
+            {results.recommended_lawyers && results.recommended_lawyers.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {results.recommended_lawyers.map((lawyer, index) => (
               <Card 
@@ -465,11 +473,12 @@ const ClientResults = () => {
             <p className="text-gray-500 mb-4">No lawyers found for your case type and location.</p>
             <p className="text-sm text-gray-400">Try expanding your search criteria or contact support.</p>
           </div>
+            )}
+          </Card>
         )}
-      </Card>
 
-      {/* Case History */}
-      <Card className="p-8">
+        {/* Case History */}
+        <Card className="p-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
           <span className="mr-3">📊</span>
           Your Case History
@@ -538,11 +547,11 @@ const ClientResults = () => {
             <h3 className="text-lg font-medium text-gray-900 mb-2">First Case Submission</h3>
             <p className="text-gray-500 mb-4">No data available yet. Submit a case to get started.</p>
           </div>
-        )}
-      </Card>
+          )}
+        </Card>
 
-      {/* Action Buttons */}
-      <div className="text-center mt-8">
+          {/* Action Buttons */}
+        <div className="text-center mt-8">
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
           <Button 
             variant="secondary" 
@@ -567,10 +576,11 @@ const ClientResults = () => {
           </Button>
         </div>
         
-        <p className="text-sm text-gray-500">
-          Need more options? Browse our complete directory of lawyers
-        </p>
-      </div>
+          <p className="text-sm text-gray-500">
+            Need more options? Browse our complete directory of lawyers
+          </p>
+        </div>
+        </div>
       </div>
     </div>
   );

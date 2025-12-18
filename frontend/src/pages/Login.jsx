@@ -54,43 +54,18 @@ const Login = () => {
   };
 
   return (
-    <div className="page-wrapper">
-      {/* Hero Section */}
-      <div 
-        className="section-spacing hero-gradient relative"
-        style={{
-          backgroundImage: 'url(/assets/bg-main.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        {/* Dark overlay */}
-        <div className="bg-overlay-dark"></div>
-        
-        <div className="content-container text-center relative z-10">
-          <div className="animate-fade-in">
-            <h1 className="heading-page text-white mb-4">
-              LegalEase
-            </h1>
-            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              AI-powered legal predictions and expert lawyer recommendations
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Login Form Section */}
-      <div className="flex-1 flex items-center justify-center py-16 px-4 page-background">
-        <div className="max-w-md w-full animate-slide-up">
-          <div className="card-floating p-8">
+    <div className="min-h-screen legal-ai-background">
+      {/* Main content - centered vertically and horizontally */}
+      <div className="relative z-10 min-h-screen flex items-center justify-center px-4">
+        <div className="max-w-lg w-full animate-slide-up">
+          <div className="card-premium p-10 shadow-4xl">
           {/* Header */}
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-indigo-500 to-cyan-500 rounded-2xl flex items-center justify-center">
-              <span className="text-white font-bold text-2xl">⚖</span>
+          <div className="text-center mb-10">
+            <div className="w-20 h-20 mx-auto mb-6 luxury-gradient rounded-3xl flex items-center justify-center shadow-2xl">
+              <span className="text-white font-bold text-3xl">⚖</span>
             </div>
-            <h2 className="heading-section">Welcome Back</h2>
-            <p className="text-subtle">Sign in to your LegalEase account</p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-3">Welcome to LegalEase</h1>
+            <p className="text-lg text-gray-600">Your premium legal intelligence platform</p>
           </div>
 
           {error && (
@@ -102,10 +77,10 @@ const Login = () => {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-4">
-              <div className="relative">
-                <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="space-y-6">
+              <div className="relative group">
+                <div className="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors duration-200">
                   📧
                 </div>
                 <input
@@ -113,15 +88,15 @@ const Login = () => {
                   name="email"
                   type="email"
                   required
-                  className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-primary-200 focus:border-primary-500 focus:bg-white transition-all duration-300"
-                  placeholder="Email address"
+                  className="w-full pl-14 pr-6 py-5 bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-500 focus:bg-white transition-all duration-300 text-lg"
+                  placeholder="Enter your email address"
                   value={formData.email}
                   onChange={handleChange}
                 />
               </div>
 
-              <div className="relative">
-                <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+              <div className="relative group">
+                <div className="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-600 transition-colors duration-200">
                   🔒
                 </div>
                 <input
@@ -129,8 +104,8 @@ const Login = () => {
                   name="password"
                   type="password"
                   required
-                  className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-primary-200 focus:border-primary-500 focus:bg-white transition-all duration-300"
-                  placeholder="Password"
+                  className="w-full pl-14 pr-6 py-5 bg-gray-50/80 backdrop-blur-sm border border-gray-200/50 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-500 focus:bg-white transition-all duration-300 text-lg"
+                  placeholder="Enter your password"
                   value={formData.password}
                   onChange={handleChange}
                 />
@@ -140,7 +115,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full btn-primary py-4 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-5 px-8 luxury-gradient text-white rounded-2xl font-semibold text-lg shadow-2xl hover:shadow-3xl hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-indigo-200"
             >
               {loading ? (
                 <div className="flex items-center justify-center">
@@ -155,14 +130,14 @@ const Login = () => {
               )}
             </button>
 
-            <div className="text-center">
-              <span className="text-subtle">
+            <div className="text-center pt-6 border-t border-gray-100">
+              <span className="text-gray-600 text-base">
                 Don't have an account?{' '}
                 <Link 
                   to="/signup" 
-                  className="font-medium text-indigo-600 hover:text-indigo-500 hover:underline transition-colors duration-200"
+                  className="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline transition-all duration-200"
                 >
-                  Sign up
+                  Create Account
                 </Link>
               </span>
             </div>

@@ -20,10 +20,20 @@ const AppContent = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="text-center animate-fade-in">
-          <div className="animate-spin rounded-full h-16 w-16 border-4 border-primary-200 border-t-primary-500 mx-auto mb-4"></div>
-          <p className="text-gray-600 font-medium">Loading LegalEase...</p>
+      <div className="min-h-screen flex items-center justify-center premium-gradient relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/30 via-purple-900/20 to-slate-900/30"></div>
+        <div className="absolute top-20 right-20 w-40 h-40 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-20 left-20 w-32 h-32 bg-gradient-to-r from-indigo-400/15 to-cyan-400/15 rounded-full blur-2xl animate-bounce-subtle"></div>
+        
+        <div className="text-center animate-fade-in relative z-10">
+          <div className="w-24 h-24 mx-auto mb-8 luxury-gradient rounded-3xl flex items-center justify-center shadow-2xl animate-glow">
+            <span className="text-white font-bold text-3xl animate-bounce">⚖</span>
+          </div>
+          <div className="w-20 h-20 mx-auto mb-6">
+            <div className="animate-spin rounded-full h-20 w-20 border-4 border-white/20 border-t-white shadow-2xl"></div>
+          </div>
+          <h2 className="text-3xl font-bold text-white mb-4">Loading LegalEase</h2>
+          <p className="text-xl text-white/90 font-medium">Preparing your premium legal experience...</p>
         </div>
       </div>
     );

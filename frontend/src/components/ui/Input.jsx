@@ -22,11 +22,11 @@ const Input = ({
       <div className={`relative ${className}`}>
         <input
           className={`
-            w-full px-4 py-3 bg-white border rounded-xl transition-all duration-300
-            focus:outline-none focus:ring-4 focus:ring-primary-200 focus:border-primary-500
+            w-full px-6 py-4 bg-gray-50/80 backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 text-lg
+            focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-500 focus:bg-white
             placeholder-transparent peer
-            ${error ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-gray-200'}
-            ${icon ? 'pl-12' : ''}
+            ${error ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-gray-200/50'}
+            ${icon ? 'pl-14' : ''}
           `}
           placeholder={label}
           onFocus={handleFocus}
@@ -65,11 +65,11 @@ const Input = ({
       <div className="relative">
         <input
           className={`
-            w-full px-4 py-3 bg-white border rounded-xl transition-all duration-300
-            focus:outline-none focus:ring-4 focus:ring-primary-200 focus:border-primary-500
+            w-full px-6 py-4 bg-gray-50/80 backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 text-lg
+            focus:outline-none focus:ring-4 focus:ring-indigo-200/50 focus:border-indigo-500 focus:bg-white
             placeholder-gray-400
-            ${error ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-gray-200'}
-            ${icon ? 'pl-12' : ''}
+            ${error ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-gray-200/50'}
+            ${icon ? 'pl-14' : ''}
           `}
           {...props}
         />

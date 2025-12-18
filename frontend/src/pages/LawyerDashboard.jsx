@@ -115,21 +115,25 @@ const LawyerDashboard = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto py-8 px-4 animate-fade-in">
-      <div className="text-center mb-12">
-        <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center">
-          <span className="text-white font-bold text-2xl">⚖️</span>
-        </div>
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-4">
-          Lawyer Dashboard
-        </h1>
-        <p className="text-lg text-gray-600">
-          Track your performance and manage your legal practice
-        </p>
-      </div>
-      
-      {/* Stats Section */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div className="min-h-screen legal-ai-background">
+      {/* Main Content */}
+      <div className="relative z-10 content-container py-16">
+        <div className="max-w-7xl mx-auto">
+          {/* Header Card */}
+          <div className="card-luxury p-10 mb-12 text-center animate-fade-in">
+            <div className="w-24 h-24 mx-auto mb-6 luxury-gradient rounded-3xl flex items-center justify-center shadow-2xl">
+              <span className="text-white font-bold text-4xl">⚖️</span>
+            </div>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">
+              Legal Excellence Dashboard
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Your command center for managing cases, tracking performance, and building your legal legacy
+            </p>
+          </div>
+          
+          {/* Stats Section */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
         <StatCard
           title="Total Cases"
           value={stats?.total_cases || 0}
@@ -163,17 +167,17 @@ const LawyerDashboard = () => {
         />
       </div>
 
-      {/* Pending Requests Panel */}
-      {requests.length > 0 && (
-        <Card className="p-8 mb-8">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">
-              <span className="mr-3">📬</span>
-              Pending Case Requests
-              <span className="ml-2 bg-red-500 text-white text-sm px-2 py-1 rounded-full">
-                {requests.length}
-              </span>
-            </h2>
+          {/* Pending Requests Panel */}
+          {requests.length > 0 && (
+            <Card variant="luxury" className="p-10 mb-12 hover:shadow-3xl">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-3xl font-bold text-gray-900">
+                  <span className="mr-4 text-3xl">📬</span>
+                  Pending Case Requests
+                  <span className="ml-4 bg-gradient-to-r from-red-500 to-pink-500 text-white text-lg font-semibold px-4 py-2 rounded-full shadow-lg">
+                    {requests.length}
+                  </span>
+                </h2>
             <Button variant="ghost" onClick={fetchRequests} size="sm">
               <span className="mr-2">🔄</span>
               Refresh
@@ -394,6 +398,8 @@ const LawyerDashboard = () => {
           </div>
         </form>
       </Card>
+        </div>
+      </div>
     </div>
   );
 };
