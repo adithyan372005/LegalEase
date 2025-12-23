@@ -42,30 +42,67 @@ const ClientResults = () => {
   };
 
   const handleRequestLawyer = async (lawyerId) => {
-    if (!currentCaseId) {
-      // Get the most recent case ID
-      const mostRecentCase = cases[0];
-      if (!mostRecentCase) {
-        alert('No case found. Please submit a case first.');
-        return;
-      }
-      setCurrentCaseId(mostRecentCase.id);
+    console.log('[DEBUG] Request Case clicked for lawyer ID:', lawyerId);
+    console.log('[DEBUG] Current case ID:', currentCaseId);
+    console.log('[DEBUG] Available cases:', cases);
+
+    let caseToUse = currentCaseId;
+    
+    // If no current case ID, get the most recent case
+    if (!caseToUse && cases.length > 0) {
+      caseToUse = cases[0].id;
+      setCurrentCaseId(caseToUse);
+      console.log('[DEBUG] Using most recent case ID:', caseToUse);
     }
+
+    if (!caseToUse) {
+      console.error('[ERROR] No case found to send request');
+      alert('No case found. Please submit a case first.');
+      return;
+    }
+
+    const requestPayload = {
+      client_case_id: caseToUse,
+      lawyer_id: lawyerId
+    };
+
+    console.log('[DEBUG] Sending request with payload:', requestPayload);
+    console.log('[DEBUG] Request URL: /clients/requests');
 
     try {
       setRequestLoading(lawyerId);
-      await axiosClient.post('/clients/requests', {
-        client_case_id: currentCaseId,
-        lawyer_id: lawyerId
-      });
       
+      const response = await axiosClient.post('/clients/requests', requestPayload);
+      
+      console.log('[DEBUG] Request successful:', response.status, response.data);
       setRequestedLawyers(prev => new Set([...prev, lawyerId]));
+      alert('Request sent successfully!');
+      
     } catch (err) {
       console.error('[ERROR] Failed to send request:', err);
-      if (err.response?.status === 400 && err.response?.data?.detail?.includes('already exists')) {
-        setRequestedLawyers(prev => new Set([...prev, lawyerId]));
+      console.error('[ERROR] Response status:', err.response?.status);
+      console.error('[ERROR] Response data:', err.response?.data);
+      console.error('[ERROR] Request config:', err.config);
+      
+      if (err.response?.status === 400) {
+        const errorDetail = err.response?.data?.detail;
+        if (errorDetail?.includes('already exists')) {
+          console.log('[DEBUG] Request already exists, marking as sent');
+          setRequestedLawyers(prev => new Set([...prev, lawyerId]));
+          alert('Request already sent to this lawyer.');
+        } else {
+          alert(`Request failed: ${errorDetail || 'Bad request'}`);
+        }
+      } else if (err.response?.status === 422) {
+        console.error('[ERROR] Validation error (422):', err.response.data);
+        alert(`Validation error: ${err.response?.data?.detail || 'Invalid request data'}`);
+      } else if (err.response?.status === 401) {
+        alert('Authentication required. Please login again.');
+      } else if (err.response?.status === 404) {
+        alert('Request endpoint not found. Please contact support.');
       } else {
-        alert('Failed to send request. Please try again.');
+        const errorMessage = err.response?.data?.detail || err.message || 'Unknown error';
+        alert(`Failed to send request: ${errorMessage}`);
       }
     } finally {
       setRequestLoading(null);

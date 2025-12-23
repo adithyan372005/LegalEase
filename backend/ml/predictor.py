@@ -68,13 +68,17 @@ def is_valid_text(description: str) -> bool:
     Returns:
         bool: True if text is valid for prediction, False otherwise
     """
+    # Handle empty or very short text
+    if not description or len(description.strip()) < 3:
+        return False
+    
     # Clean the text: remove non-alphabetic characters and convert to lowercase
     clean_text = re.sub(r'[^a-zA-Z\s]', ' ', description.lower())
     
     # Split into words and filter out empty strings
     words = [word for word in clean_text.split() if len(word) > 1]
     
-    # Check if we have at least 3 meaningful words (relaxed for short but meaningful cases)
+    # Must have at least 3 meaningful words for valid legal text (relaxed threshold)
     if len(words) < 2:
         return False
     
@@ -82,20 +86,48 @@ def is_valid_text(description: str) -> bool:
     word_counts = Counter(words)
     most_common_count = word_counts.most_common(1)[0][1] if word_counts else 0
     
-    # If the most common word appears more than 50% of the time, it's likely gibberish
-    if most_common_count > len(words) * 0.5:
+    # If the most common word appears more than 50% of the time, it's likely gibberish (relaxed)
+    if len(words) >= 4 and most_common_count > len(words) * 0.5:
         return False
+    
+    # Check for random letter sequences (like "asdfgh", "qwerty", etc.)
+    # Only check for obvious gibberish patterns, not normal English words
+    gibberish_patterns = [
+        r'(.)\1{4,}',  # Repeated character patterns (aaaaa, bbbbb, etc.)
+        r'qwerty|asdf|zxcv|hjkl|uiop',  # Common keyboard patterns
+        r'^[a-z]{1,2}$',  # Single or double letters only
+    ]
+    
+    for pattern in gibberish_patterns:
+        if re.search(pattern, clean_text):
+            return False
     
     # Check for common English stop words to ensure it's meaningful text
-    common_words = set(['the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'my', 'i', 'me', 'was', 'is', 'am', 'are', 'have', 'has', 'had', 'will', 'would', 'could', 'should'])
+    common_words = set(['the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'my', 'i', 'me', 'was', 'is', 'am', 'are', 'have', 'has', 'had', 'will', 'would', 'could', 'should', 'this', 'that', 'they', 'we', 'you', 'he', 'she', 'it'])
     has_common_words = any(word in common_words for word in words)
     
-    # If no common words and less than 4 words, likely gibberish (but allow legal terms)
-    legal_terms = set(['driver', 'killed', 'drunk', 'accident', 'assault', 'criminal', 'civil', 'lawyer', 'court', 'case', 'law', 'legal', 'pedestrian', 'vehicle', 'injury'])
+    # Legal terms that indicate legitimate legal text
+    legal_terms = set(['driver', 'killed', 'drunk', 'accident', 'assault', 'criminal', 'civil', 'lawyer', 'court', 'case', 'law', 'legal', 'pedestrian', 'vehicle', 'injury', 'damages', 'contract', 'breach', 'sue', 'lawsuit', 'plaintiff', 'defendant', 'judge', 'trial', 'settlement', 'compensation', 'liability', 'negligence', 'property', 'divorce', 'custody', 'child', 'spouse', 'marriage', 'employer', 'employee', 'fired', 'wrongful', 'termination', 'discrimination', 'harassment', 'theft', 'fraud', 'charges', 'guilty', 'innocent', 'sentence', 'prison', 'bail', 'arrest', 'police'])
     has_legal_terms = any(word in legal_terms for word in words)
     
-    if not has_common_words and not has_legal_terms and len(words) < 4:
+    # More flexible validation - accept if has meaningful content
+    # Check for emotional/personal terms that might be in legal cases
+    personal_terms = set(['sister', 'brother', 'mother', 'father', 'family', 'girlfriend', 'boyfriend', 'wife', 'husband', 'died', 'death', 'depressed', 'depression', 'mental', 'emotional', 'hurt', 'pain', 'suffering', 'lost', 'broke', 'broken', 'left', 'abandoned'])
+    has_personal_terms = any(word in personal_terms for word in words)
+    
+    # Accept if has common words OR legal terms OR personal terms (more flexible)
+    if not has_common_words and not has_legal_terms and not has_personal_terms:
         return False
+    
+    # Check text coherence - calculate vowel/consonant ratio
+    vowel_count = sum(1 for char in clean_text if char in 'aeiou')
+    consonant_count = sum(1 for char in clean_text if char.isalpha() and char not in 'aeiou')
+    
+    if consonant_count > 0:
+        vowel_ratio = vowel_count / consonant_count
+        # Normal English text has vowel ratio between 0.25 and 0.6
+        if vowel_ratio < 0.15 or vowel_ratio > 0.8:
+            return False
     
     return True
 

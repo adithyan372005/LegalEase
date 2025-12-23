@@ -3,7 +3,7 @@ import numpy as np
 import random
 
 def generate_expanded_dataset():
-    """Generate a comprehensive dataset with 500+ legal cases"""
+    """Generate a comprehensive dataset with 800+ legal cases with improved diversity"""
     
     # Family Law Cases (150+ cases)
     family_cases = [
@@ -75,7 +75,7 @@ def generate_expanded_dataset():
     complications = ["interstate issues", "consent problems", "documentation issues", "background check delays"]
     
     # Generate additional family cases
-    for i in range(120):
+    for i in range(150):
         template = random.choice(family_templates)
         case_desc = template.format(
             asset_type=random.choice(asset_types),
@@ -152,7 +152,7 @@ def generate_expanded_dataset():
     claim_types = ["property damage", "liability claim", "disability benefits", "life insurance"]
     denial_reasons = ["policy exclusions", "pre-existing conditions", "coverage disputes", "bad faith"]
     
-    for i in range(130):
+    for i in range(170):
         template = random.choice(civil_templates)
         case_desc = template.format(
             injury_type=random.choice(injury_types),
@@ -210,7 +210,7 @@ def generate_expanded_dataset():
     conviction_types = ["wrongful", "excessive sentence", "procedural error", "ineffective counsel"]
     appeal_grounds = ["new evidence", "legal error", "constitutional violation", "prosecutorial misconduct"]
     
-    for i in range(90):
+    for i in range(120):
         template = random.choice(criminal_templates)
         case_desc = template.format(
             charge_type=random.choice(charge_types),
@@ -267,7 +267,7 @@ def generate_expanded_dataset():
     agencies = ["SEC", "FTC", "OSHA", "EPA", "DOL"]
     violation_types = ["safety violations", "environmental issues", "securities violations", "antitrust"]
     
-    for i in range(90):
+    for i in range(120):
         template = random.choice(corporate_templates)
         case_desc = template.format(
             employment_issue=random.choice(employment_issues),
